@@ -1,10 +1,12 @@
 # CLEAR-7 method and question bank
 
-Use the core [skill workflow](../SKILL.md). CLEAR-7 is a set of lenses, not a mandatory form: omit irrelevant material and keep simple prompts compact.
+Use the core [skill workflow](../SKILL.md). “CLEAR-7” names five prompt-design lenses plus a separate seven-check assurance pass; it is not a seven-letter acronym or mandatory form. Omit irrelevant material and keep simple prompts compact.
+
+**Mode default:** absent an explicit mode, choose Quick for simple, low-risk tasks and Deep for ambiguous, multi-step, or consequential tasks. Interactive is a clarification behavior that can combine with either; “do not ask” always selects Autonomous. See [mode details](../SKILL.md#mode-and-question-selection).
 
 ## Selecting questions
 
-For each unknown ask: **Could a plausible answer materially change the result, scope, permission, or risk?** If no, omit it or leave it flexible. Ask the highest-impact blockers first, consolidate overlaps, and use a short batch (usually 1–3; at most 5 absent a strong reason). Mark blockers separately from preferences. In Autonomous mode, ask none; use bounded defaults and record material ones as `[ASSUMPTION: ...]`. Never turn guesses about user-specific facts into assertions.
+For each unknown—including verification criteria—ask: **Could a plausible answer materially change the requested outcome, scope, permissions, pass condition/evidence, or risk?** If no, omit it or leave it flexible. Ask the highest-impact blockers first, consolidate overlaps, and use a short batch (usually 1–3; at most 5 absent a strong reason). Mark blockers separately from preferences. In any mode, label a material inference `[ASSUMPTION: ...]`; in Interactive mode ask about material unknowns if the answer could change the result, while in Autonomous mode ask none and use only safe bounded defaults. Never turn guesses about user-specific facts into assertions.
 
 ### Universal questions
 

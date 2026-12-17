@@ -4,7 +4,7 @@
 
 **Autonomous enhancement:**
 
-**Assumptions:** [ASSUMPTION: No product facts, audience, channel, or brand voice were supplied; use visible placeholders rather than inventing claims.]
+**Known from the prompt:** product facts, audience, channel, and brand voice were not provided. **Assumption:** [ASSUMPTION: A warm, direct tone and a flexible 100–150-word draft are acceptable defaults; all factual details remain placeholders.]
 
 ```text
 Draft a clear, upbeat launch announcement for a new app using only facts provided in the brief. Audience, channel, product capabilities, launch date, and call to action are not yet specified; show concise placeholders for those details rather than making them up. Do not claim awards, outcomes, security properties, or availability that have not been supplied.

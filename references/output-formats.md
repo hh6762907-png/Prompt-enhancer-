@@ -6,7 +6,7 @@ Follow the user's requested format first. For ordinary enhancement, use a brief 
 
 **Diagnosis:** one or two consequential gaps or note that none materially block drafting.
 
-**Assumptions** (Autonomous, only if material): `[ASSUMPTION: ...]`
+**Assumptions** (in any mode, only when a material inference affects the prompt): `[ASSUMPTION: ...]`. In Interactive mode, prefer asking about material unknowns when the answer could change the result; if an assumption remains, label it. In Autonomous mode, never ask and state only material, bounded assumptions.
 
 **Enhanced prompt**
 
@@ -16,9 +16,19 @@ Follow the user's requested format first. For ordinary enhancement, use a brief 
 
 **Verification:** concise, observable checks. **Residual risks:** only material unresolved issues. Technique notes are optional.
 
+## Missing source with no questions
+
+Return these labeled parts, without inventing task content:
+
+- **Blocker:** “No source prompt/task was provided, so I cannot faithfully enhance it.”
+- **Blank scaffold (not an enhanced prompt):** `[Goal/outcome]; [context/inputs]; [constraints/permissions]; [deliverable]; [success checks].`
+- **Minimum input for a true rewrite:** the rough prompt or task description.
+
+Keep the scaffold visibly generic and do not ask a question when questions are prohibited.
+
 ## Interactive first pass
 
-Ask a short numbered batch of prioritized questions, with brief options where helpful. Explain only why a genuinely consequential ambiguity matters. Do not present the final prompt as settled until answers arrive; do not ask low-impact preference questions.
+Ask a short numbered batch of prioritized questions, with brief options where helpful. Explain only why a genuinely consequential ambiguity matters. Do not present the final prompt as settled until answers arrive; do not ask low-impact preference questions. If material assumptions remain in any mode, label them; in Interactive mode prefer clarifying them when the answer could materially change the result.
 
 ## Audit
 
