@@ -2,7 +2,7 @@
 
 Use the core [skill workflow](../SKILL.md). “CLEAR-7” names five prompt-design lenses plus a separate seven-check assurance pass; it is not a seven-letter acronym or mandatory form. Omit irrelevant material and keep simple prompts compact.
 
-**Mode default:** absent an explicit mode, choose Quick for simple, low-risk tasks and Deep for ambiguous, multi-step, or consequential tasks. Interactive is a clarification behavior that can combine with either; “do not ask” always selects Autonomous. See [mode details](../SKILL.md#mode-and-question-selection).
+**Mode default:** absent an explicit mode, choose **Deep + Interactive**: analyze the task and ask only material questions. “Do not ask” always overrides this and selects Autonomous. Quick or Audit is used when explicitly requested or clearly implied; Interactive may combine with Quick when requested. See [mode details](../SKILL.md#mode-and-question-selection). If no source prompt is supplied and questions are prohibited, use the [missing-source response format](output-formats.md#missing-source-with-no-questions).
 
 ## Selecting questions
 
@@ -22,8 +22,9 @@ For each unknown—including verification criteria—ask: **Could a plausible an
 
 ### Coding and repository work
 
-- Which repository/path, language/runtime, version, and relevant architecture are in scope?
-- What behavior/change is desired, and what must remain unchanged or compatible?
+- Which repository/root path, language/runtime/version, and relevant architecture are in scope?
+- What is the exact observed versus expected behavior? What are the reproduction steps, exact error text/trace (redacted for secrets), and relevant environment when these could change diagnosis?
+- What must remain unchanged or compatible?
 - Are there existing conventions, tests, APIs, migrations, or constraints to honor?
 - May the agent edit files, install dependencies, run commands, or access the network? Which actions need approval?
 - What tests/lint/type checks are required, and what is an acceptable fallback if unavailable?
@@ -33,7 +34,8 @@ For each unknown—including verification criteria—ask: **Could a plausible an
 
 - What exact question, decision, geography/time period, and audience are in scope?
 - What source types or recency are required? Are primary sources preferred?
-- What standard of evidence, citation style, and treatment of conflicting evidence is expected?
+- What standard of evidence, citation recency/cutoff, citation style, and treatment of conflicting evidence is expected?
+- What budget, required integrations, or compatibility constraints are must-haves versus preferences? If unclear and material, clarify or label a bounded assumption rather than silently weakening a hard constraint.
 - Should the result distinguish verified fact, inference, and uncertainty? What should not be inferred?
 - Is this informational or decision support, and what limitations/disclaimer matter?
 

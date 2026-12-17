@@ -8,7 +8,7 @@ The method is **CLEAR + 7 checks**: five prompt-design lenses (Core intent, Land
 
 1. Keep this repository's files together. Start with [`SKILL.md`](SKILL.md) and give your agent that file **and the linked `references/` files**. Templates and examples are optional. The skill depends on those relative references for its full question bank, rubric, and guidance.
 2. In your agent's supported instruction/skill mechanism, ask it to use `SKILL.md` on the actual rough prompt. This repository does not provide or claim a platform-specific installer. If your agent only accepts one file, use `SKILL.md` alone as a compact version; detailed reference links will not be available unless copied into its context.
-3. Choose a mode: **Quick** for simple, low-risk work; **Deep** for ambiguous, multi-step, or consequential work; **Audit** for diagnosis only; **Interactive** to clarify first; **Autonomous** for no questions. If you do not specify, the skill defaults to Quick for simple low-risk tasks and Deep for ambiguous, multi-step, or consequential tasks. Say “don't ask questions” to force Autonomous.
+3. Choose a mode: **Quick** for a fast, low-risk pass; **Deep** for thorough analysis; **Audit** for diagnosis only; **Interactive** to clarify first; **Autonomous** for no questions. By default, the skill uses **Deep + Interactive**. Saying “don't ask questions” overrides that default and selects Autonomous. Explicitly name another mode to override the default.
 4. Check the result: confirm the source goal is preserved, assumptions are labeled, approval boundaries match your intent, and the enhanced prompt is copy-ready. Resolve or remove placeholders before handing it off.
 
 **Try it:** “Use this skill in Deep + Interactive mode to improve: ‘Fix the login bug in my app.’ Ask only the highest-impact questions, then produce a bounded, verifiable prompt.” See the [coding walkthrough](examples/coding.md). For a no-questions example, follow the Autonomous behavior in [`SKILL.md`](SKILL.md#mode-and-question-selection).
@@ -36,10 +36,10 @@ No claim is made that customers will pay $200 or that outcomes are guaranteed. P
 - [`QUALITY_AUDIT.md`](QUALITY_AUDIT.md) — subjective iterative repository review record.
 - [`VALIDATION.md`](VALIDATION.md) — proposed, uncompleted evidence-gathering protocol.
 - [`CHANGELOG.md`](CHANGELOG.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) — maintenance history and contribution guidance.
-- [`scripts/check_docs.py`](scripts/check_docs.py) — optional, dependency-free structural checks for documentation (Python 3.9+).
-- [`LICENSE`](LICENSE) — included license text has unresolved ownership/authority caveat; owner review required before commercial distribution.
+- [`scripts/check_docs.py`](scripts/check_docs.py) — optional, dependency-free structural checks and focused self-tests (Python 3.9+).
+- [`LICENSE`](LICENSE) — ownership/authority is unresolved. Its MIT text refers to a copyright notice that is not supplied; owner/legal review is needed before redistribution. No license choice is made here.
 
-**Maintainer check:** run `python3 scripts/check_docs.py` and `git diff --check`. The script checks local Markdown structure and selected repository consistency only; it does not validate meaning, legal rights, prompt performance, or market demand.
+**Maintainer checks:** run `python3 scripts/check_docs.py`, `python3 scripts/check_docs.py --self-test`, and `git diff --check`. The checker supports a limited subset of inline links, common GFM heading IDs, fenced blocks, and pipe tables; it is not a full Markdown parser and does not validate meaning, legal rights, prompt performance, or market demand.
 
 ## Limitations and provenance
 

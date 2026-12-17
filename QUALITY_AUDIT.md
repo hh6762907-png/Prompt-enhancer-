@@ -1,6 +1,6 @@
 # Quality review and remediation record
 
-This is a qualitative artifact review, not a validated metric of model performance, market demand, or customer value. The project’s **42/50 threshold is an internal product-quality gate**, not objective market evidence and not a price valuation. A score does not establish willingness to pay.
+This is a qualitative artifact review, not a validated metric of model performance, market demand, or customer value. The **42/50 threshold is an internal product-quality gate**, not objective market evidence or a price valuation. Scores are subjective and cannot demonstrate willingness to pay.
 
 ## Score anchors (0–5)
 
@@ -11,58 +11,65 @@ This is a qualitative artifact review, not a validated metric of model performan
 - **4 — Strong:** polished, well-explained, usable in real workflows
 - **5 — Exceptional:** demonstrably rigorous, unusually usable, clearly superior to common alternatives
 
-The dimensions use the prior validator's framework. Scores are reviewer judgments with repository evidence; examples and walkthroughs are desk-based, not live trials.
+These anchors and ten dimensions follow the independent validator's requested framework; the scores below are this project's desk-based judgments, not independent test results.
 
-## Provenance and starting point
+## Provenance and score history
 
-Current remediation started on branch `arena/6f9649bc-prompt-enhancer` at commit `7cc24ba4b8aa9ff253bfb9aa3e3d49d2aec67e18`. At that point the worktree was clean. The initial repository history visible to this checkout contained the product commit and a shallow/grafted initial commit; the earlier audit report itself was not available as a separate inspectable artifact in Git history.
+Current local remediation starts on `arena/6f9649bc-prompt-enhancer` at commit `fdc74f91f4961abe1392f5ecf323578b77aa6a91`; the worktree was clean before these edits. This checkout has a shallow/grafted history. The repository was reported public, and the prior handoff states `fdc74f9` had already been pushed there. No new push or PR is made in this cycle.
 
-The owner-provided remediation instructions report an independent validation score of **29/50** for commit `7cc24ba4b8aa9ff253bfb9aa3e3d49d2aec67e18`. The prior `QUALITY_AUDIT.md` recorded a **38/50 self-review**. These are reported prior scores; this file cannot independently verify the validator's process or reconstruct the earlier scoring. Cycle 0 details in the prior log were also not independently backed by an audit artifact. Do not treat either number as objective baseline evidence.
+Recorded scores are not interchangeable:
+
+- **28/50** was reported by an earlier audit at the initial product review; its underlying report is not preserved in repository history.
+- **38/50 self-review** is recorded in `QUALITY_AUDIT.md` at commit `7cc24ba4b8aa9ff253bfb9aa3e3d49d2aec67e18`. Its recorded category breakdown is: Core 4, Adaptive 4, Output 4, Safety 4, Verification 4, Examples/templates 4, Usability 4, Differentiation 3, Technical/editorial 4, Value proposition 3. This verifies what the repository recorded, not that the scoring was independent or objectively correct.
+- **29/50 independent score** was reported for commit `7cc24ba...` in the earlier supplied audit; no dimension breakdown is available here.
+- **30/50 independent score** was reported for commit `fdc74f91...` in the supplied validation findings. Its process and dimension breakdown cannot be independently reconstructed from this checkout.
+- **37/50 self-review** is recorded in the `fdc74f9` version of this file: Core 4, Adaptive 4, Output 4, Safety 4, Verification 4, Examples/templates 4, Usability 4, Differentiation 3, Technical/editorial 3, Value proposition 3. The current pass reassesses against the same anchors below.
+
+Do not treat any aggregate as a scientific metric. The two validator scores are supplied-report claims; they are not independently re-run here.
 
 ## Remediation cycle — 2026-12-17
 
-**Plan:** resolve confirmed local consistency/faithfulness defects first (mode and assumption policy, question materiality, missing-source behavior, prompt-injection handling); repair navigation and examples; clarify score provenance, rubric anchors, and ownership caveat; then re-run local documentation checks. No public push, PR, customer contact, or external study is authorized or performed in this cycle.
+**Starting state:** correct repository `/home/user/Prompt-enhancer-`, branch `arena/6f9649bc-prompt-enhancer`, `HEAD` `fdc74f91...`, clean worktree. No unrelated edits were present.
 
-**Changes made:** `SKILL.md`, `README.md`, `CONTRIBUTING.md`, `references/method-and-questions.md`, `references/output-formats.md`, new `references/README.md`, `examples/README.md`, `examples/research.md`, `examples/operations.md`, `examples/creative.md`, `examples/coding.md`, `templates/coding.md`, and new `scripts/check_docs.py`. The LICENSE itself was **not** changed because repository evidence does not establish who can grant rights; commercial redistribution remains an owner decision.
+**Changes made in this local cycle:** `SKILL.md`, `README.md`, `QUALITY_AUDIT.md`, `references/agentic-safety.md`, `references/method-and-questions.md`, `examples/coding.md`, `examples/research.md`, `examples/operations.md`, `examples/creative.md`, `templates/coding.md`, `templates/research.md`, `templates/automation-operations.md`, `templates/creative.md`, `templates/general.md`, `templates/README.md`, and `scripts/check_docs.py`. The license and changelog were not changed.
 
-- Aligned default mode, materiality filter (including verification), and material assumption labeling across skill/reference guidance.
-- Clarified CLEAR + 7: five named prompt-design lenses plus a distinct seven-check pass, not a seven-letter acronym.
-- Added downstream prompt-injection handling and safe stop/report behavior where external content is processed; specified missing-source/no-questions output.
-- Corrected README first-use example and added reference index and accurate example/navigation counts.
-- Preserved research scenario inputs (US, shared documents, $15/user/month cap) in the final prompt, with ambiguity labeled.
-- Made operations run date explicit, marked unanswered sending-window/escalation as unknown, and added deduplication, counts, data minimization, idempotency, and partial-run rules inside the prompt.
-- Distinguished absent creative-brief facts from actual assumptions; separated coding template fields.
-- Added score anchors and clarified prior-score provenance and the internal quality-gate meaning here.
+- Restored the enhancer's own untrusted-source rule separately from the downstream prompt clause; aligned safe injection handling and propagation into relevant templates.
+- Made the default **Deep + Interactive**, overridden by no-questions/Autonomous, explicit in skill, README, and method reference. Linked missing-source/no-questions behavior to its exact output format.
+- Improved coding/research clarification questions and added a proportionate plan/review checkpoint for unclear or consequential edits without requiring extra approval for routine authorized local changes.
+- Repaired research example fidelity: calendar integration is a MUST, US availability means plan availability in the US, strict price cap interpretation is labeled, recency/conflict handling is explicit, and supplied answers are carried into the prompt.
+- Tightened operations logging to forbid message bodies and made run date, unknowns, and separate sent/failed/excluded/skipped/duplicate reporting explicit.
+- Fixed coding rubric link and creative fact/assumption distinction; documented `[RUN_DATE: ...]` and `[UNKNOWN: ...]` conventions.
+- Hardened the documentation checker for repository-root escapes, fenced-code exclusion, common GFM duplicate heading slugs, escaped table pipes, indexes, whitespace/CRLF, and added focused self-tests. It remains a partial Markdown checker.
 
-### Current remediation self-review
+### Current self-review (subjective)
 
-| Dimension | Prior independent score (reported) | Prior self-score (recorded) | Current / 5 | Evidence and remaining limitation |
-|---|---:|---:|---:|---|
-| Core skill quality |  |  | 4 | `SKILL.md` defines missing-source behavior, mode defaults, assumptions, and output format; no live agent trial. |
-| Adaptive cross-questioning |  |  | 4 | `SKILL.md` and `references/method-and-questions.md` align materiality and verification filter; interaction examples remain illustrative. |
-| Prompt output quality |  |  | 4 | Copy-ready outputs and missing-source scaffold in `SKILL.md` / `references/output-formats.md`; no downstream outcome test. |
-| Agentic execution and safety |  |  | 4 | `SKILL.md`, `references/agentic-safety.md`, and `examples/operations.md` bound bulk authorization and injection response; platform controls not tested. |
-| Verification and scoring |  |  | 4 | `references/scoring-rubric.md` includes anchors, formula, worked example; judgments remain subjective. |
-| Examples and templates |  |  | 4 | Three illustrative walkthroughs and templates; no real task benchmark or user evaluation. |
-| Usability and onboarding |  |  | 4 | `README.md` first use/troubleshooting and `references/README.md` index; platform-specific installers intentionally absent. |
-| Differentiation and defensibility |  |  | 3 | Integrated workflow is clearly articulated, but not proven superior or more repeatable than alternatives. |
-| Technical and editorial quality |  |  | 3 | Checks can verify internal docs, but license/ownership is unresolved and no platform compatibility is claimed. |
-| Value proposition |  |  | 3 | Buyer/use-case hypothesis and validation protocol exist; value and willingness to pay remain unverified. |
-| **Total** | **29/50 (reported)** | **38/50 (recorded)** | **37/50** | **Below the 42/50 internal gate; no price conclusion follows from this score.** |
+| Dimension | Score / 5 | Evidence and limitation |
+|---|---:|---|
+| Core skill quality | 4 | `SKILL.md` defines behavior and authority; no live-agent test. |
+| Adaptive cross-questioning | 4 | Defaults and materiality are explicit; question bank now covers exact coding/research decision inputs. Examples remain illustrative. |
+| Prompt output quality | 4 | Copy-ready formats preserve supplied criteria and label unknowns; no outcome benchmark. |
+| Agentic execution and safety | 4 | Direct and downstream untrusted-content rules plus bulk-action controls; platform enforcement not tested. |
+| Verification and scoring | 4 | Rubric/formula and example remain useful; the review scores are still subjective. |
+| Examples and templates | 4 | Three walkthroughs plus creative example; improved fidelity but no real task/user trial. |
+| Usability and onboarding | 4 | README/reference indexes, explicit mode default, and placeholder instructions; no platform installer. |
+| Differentiation and defensibility | 3 | Integrated method is clear, but superiority/repeatability against alternatives is unproven. |
+| Technical and editorial quality | 3 | Local checker is more robust, but limited; license notice/provenance remains unresolved. |
+| Value proposition | 3 | Buyer/use-case hypothesis is clear; user outcomes and willingness to pay are unverified. |
+| **Total** | **37 / 50** | Below the internal 42/50 gate; no monetary conclusion follows. |
 
-The prior totals are shown for comparison only and cannot be recomputed from their dimension-level scores here. The current score is this remediation pass's reasoned self-review, not an independent validation. Scores below 4 remain because evidence of comparative differentiation, technical/legal readiness, and buyer value cannot be created by editorial changes alone.
+The score remains 37 rather than being raised for textual changes alone. External comparative trials and owner decisions are still required to substantiate lower-scored dimensions.
 
-## Gate and unresolved work
+## Gate and owner-only issues
 
-**42/50 gate: FAIL.** Current total is 37/50 and three dimensions are below 4. The repository-level defects addressed in this cycle are local and inspectable; the remaining evidence requirements include actual user trials, comparison against a baseline, market/willingness-to-pay research, and owner confirmation of licensing authority. `VALIDATION.md` remains a plan, not results. The repository is publicly hosted according to the preceding handoff; no visibility changes, branch deletion, history rewrite, PR, or new push were made or authorized in this remediation.
+**42/50 gate: FAIL.** Differentiation, technical/editorial quality, and value proposition remain below 4. The public repository status is not changed. `LICENSE` is deliberately untouched: its permission text requires an above copyright notice, but no specific copyright notice is supplied, and repository evidence does not establish who has authority to license contributions. Owner/legal review is needed before redistribution or commercial use; this note is not legal advice. No exclusive or sale-ready licensing claim is made.
 
-No live-model, platform compatibility, customer, or legal review was conducted. Do not describe willingness to pay as validated.
+`VALIDATION.md` remains only a proposed research protocol. No customer interviews, comparative task trials, willingness-to-pay test, legal review, live-model test, external research, or platform compatibility test was performed. **Willingness to pay remains unverified.**
 
 ## Checks for this cycle
 
-- `python3 scripts/check_docs.py` — **passed**: 24 Markdown files; relative links/fragments, final newlines, fenced-code pairs, table widths, reference index completeness, seven rubric weights totaling 100%, and explicit example prompt placeholders.
-- `python3 -m py_compile scripts/check_docs.py` — **passed** (Python 3.11.2 in the available environment).
+- `python3 scripts/check_docs.py` — **passed**: 24 Markdown files; supported local links/fragments and repository-root boundaries, final LF/trailing-whitespace checks, fenced-code/table checks, indexes, rubric weights, and prompt placeholders. The configured text-file scan also covers CRLF/trailing whitespace.
+- `python3 scripts/check_docs.py --self-test` — **passed**: escaped pipes, duplicate heading slugs, fenced-code exclusion, and repository-root boundary cases.
+- `python3 -m py_compile scripts/check_docs.py` — **passed** under Python 3.11.2.
 - `git diff --check` — **passed**, exit 0.
-- Manual review — confirmed the research prompt retains US availability, shared-document context, and the $15/user/month cap; operations prompt carries `[RUN_DATE: YYYY-MM-DD]`, explicit unknown sending-window/escalation, deduplication and counts, idempotency and partial-run rules; public action remains preview/approval-gated. Also reviewed mode/assumption consistency, injection response, and missing-source no-questions format.
 
-No full Markdown renderer, live model, platform integration, external research, or customer validation was run. The documentation checker is intentionally structural; it cannot verify semantic correctness. No check is claimed for legal ownership or licensing authority.
+The checker is intentionally partial; it does not claim comprehensive Markdown parsing or semantic validation. These commands were run against the current uncommitted worktree.
