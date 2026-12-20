@@ -15,17 +15,18 @@ These anchors and ten dimensions follow the independent validator's requested fr
 
 ## Provenance and score history
 
-Current local remediation starts on `arena/6f9649bc-prompt-enhancer` at commit `fdc74f91f4961abe1392f5ecf323578b77aa6a91`; the worktree was clean before these edits. This checkout has a shallow/grafted history. The repository was reported public, and the prior handoff states `fdc74f9` had already been pushed there. No new push or PR is made in this cycle.
+The remediation recorded below began on `arena/6f9649bc-prompt-enhancer` at commit `fdc74f91f4961abe1392f5ecf323578b77aa6a91`; the worktree was clean at that point. This checkout has shallow/grafted history. The repository is public. After that audit snapshot, commit `1f061bd849104982cb00820b6c53075ffa4cfb90` was committed and pushed to the existing public feature branch. No PR existed at the time of the prior handoff; that historical statement does not describe later PR or merge status, which must be checked against the current GitHub state.
 
 Recorded scores are not interchangeable:
 
 - **28/50** was reported by an earlier audit at the initial product review; its underlying report is not preserved in repository history.
 - **38/50 self-review** is recorded in `QUALITY_AUDIT.md` at commit `7cc24ba4b8aa9ff253bfb9aa3e3d49d2aec67e18`. Its recorded category breakdown is: Core 4, Adaptive 4, Output 4, Safety 4, Verification 4, Examples/templates 4, Usability 4, Differentiation 3, Technical/editorial 4, Value proposition 3. This verifies what the repository recorded, not that the scoring was independent or objectively correct.
 - **29/50 independent score** was reported for commit `7cc24ba...` in the earlier supplied audit; no dimension breakdown is available here.
-- **30/50 independent score** was reported for commit `fdc74f91...` in the supplied validation findings. Its process and dimension breakdown cannot be independently reconstructed from this checkout.
-- **37/50 self-review** is recorded in the `fdc74f9` version of this file: Core 4, Adaptive 4, Output 4, Safety 4, Verification 4, Examples/templates 4, Usability 4, Differentiation 3, Technical/editorial 3, Value proposition 3. The current pass reassesses against the same anchors below.
+- **30/50 independent score** was reported for commit `fdc74f91...` in supplied validation findings. Its process and dimension breakdown cannot be independently reconstructed from this checkout.
+- **37/50 self-review** is recorded in the `fdc74f9` version of this file: Core 4, Adaptive 4, Output 4, Safety 4, Verification 4, Examples/templates 4, Usability 4, Differentiation 3, Technical/editorial 3, Value proposition 3. This was the builder's recorded review, not independent validation.
+- **35/50 independent score** was reported by the owner for commit `1f061bd849104982cb00820b6c53075ffa4cfb90`. No dimension breakdown or full report is recorded here, so the score is attributed as reported and is not independently recomputed.
 
-Do not treat any aggregate as a scientific metric. The two validator scores are supplied-report claims; they are not independently re-run here.
+Do not treat any aggregate as a scientific metric. All validator scores listed above are supplied-report claims; they were not independently re-run here.
 
 ## Remediation cycle — 2026-12-17
 
@@ -41,7 +42,7 @@ Do not treat any aggregate as a scientific metric. The two validator scores are 
 - Fixed coding rubric link and creative fact/assumption distinction; documented `[RUN_DATE: ...]` and `[UNKNOWN: ...]` conventions.
 - Hardened the documentation checker for repository-root escapes, fenced-code exclusion, common GFM duplicate heading slugs, escaped table pipes, indexes, whitespace/CRLF, and added focused self-tests. It remains a partial Markdown checker.
 
-### Current self-review (subjective)
+### Builder self-review at commit `fdc74f9` (subjective snapshot)
 
 | Dimension | Score / 5 | Evidence and limitation |
 |---|---:|---|
@@ -59,9 +60,15 @@ Do not treat any aggregate as a scientific metric. The two validator scores are 
 
 The score remains 37 rather than being raised for textual changes alone. External comparative trials and owner decisions are still required to substantiate lower-scored dimensions.
 
+## Publication-history wording correction
+
+This follow-up corrects stale wording from the earlier snapshot: commit `1f061bd849104982cb00820b6c53075ffa4cfb90` was in fact pushed to the existing public feature branch after the `fdc74f9` audit. “No PR existed at the time of the prior handoff” is time-scoped, not a statement about later events. The owner subsequently reported a 35/50 independent score for `1f061bd`; this file records that as reported, not independently verified. This section makes no claim about any later merge state.
+
+**Correction checks run:** `python3 scripts/check_docs.py` passed (24 Markdown files); `python3 scripts/check_docs.py --self-test` passed (escaped pipes, duplicate heading slugs, fenced-code exclusion, repository-root boundary); `python3 -m py_compile scripts/check_docs.py` passed; `git diff --check` passed. No external research or customer validation was performed.
+
 ## Gate and owner-only issues
 
-**42/50 gate: FAIL.** Differentiation, technical/editorial quality, and value proposition remain below 4. The public repository status is not changed. `LICENSE` is deliberately untouched: its permission text requires an above copyright notice, but no specific copyright notice is supplied, and repository evidence does not establish who has authority to license contributions. Owner/legal review is needed before redistribution or commercial use; this note is not legal advice. No exclusive or sale-ready licensing claim is made.
+**42/50 gate: FAIL.** Differentiation, technical/editorial quality, and value proposition remained below 4 in the `fdc74f9` builder review; the subsequent independent report states 35/50 for `1f061bd`, also below the gate. The repository remains public; commit `1f061bd` was pushed to the existing feature branch after that review, without changing visibility or merging main at that time. `LICENSE` is deliberately untouched: its permission text refers to an above copyright notice, but no specific copyright notice is supplied, and repository evidence does not establish who has authority to license contributions. Owner/legal review is needed before redistribution or commercial use; this note is not legal advice. No exclusive or sale-ready licensing claim is made.
 
 `VALIDATION.md` remains only a proposed research protocol. No customer interviews, comparative task trials, willingness-to-pay test, legal review, live-model test, external research, or platform compatibility test was performed. **Willingness to pay remains unverified.**
 
