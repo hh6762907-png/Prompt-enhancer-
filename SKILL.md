@@ -74,4 +74,4 @@ Follow the user's requested output format. Before delivery, remove unresolved te
 
 ## References
 
-Question selection: [method and questions](references/method-and-questions.md). Safety: [agentic patterns](references/agentic-safety.md). Techniques: [technique library](references/techniques.md). Diagnosis: [rubric](references/scoring-rubric.md). Output: [formats](references/output-formats.md). Failure patterns: [common failures](references/failure-patterns.md). First use: [README](README.md).
+Question selection: [method and questions](references/method-and-questions.md). Safety: [agentic patterns](references/agentic-safety.md). Techniques: [technique library](references/techniques.md). Diagnosis: [rubric](references/scoring-rubric.md). Output: [formats](references/output-formats.md). Failure patterns: [common failures](references/failure-patterns.md). Research inspirations and dispositions: [source-review ledger](references/source-review.md). First use: [README](README.md).

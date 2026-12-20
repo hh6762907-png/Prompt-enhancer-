@@ -8,5 +8,6 @@ Start with [`SKILL.md`](../SKILL.md) for the required workflow. These references
 - [Scoring rubric](scoring-rubric.md) — weighted diagnostic, scale, interpretation, and worked example.
 - [Output formats](output-formats.md) — standard, interactive, audit, and machine-readable response shapes.
 - [Failure patterns](failure-patterns.md) — common prompt defects and repairs.
+- [External source-review ledger](source-review.md) — reviewed repositories, files, license metadata, and adoption/rejection rationale.
 
 For first use, see the root [README](../README.md). For reusable scaffolds, see [templates](../templates/README.md); for applied examples, see [walkthroughs](../examples/README.md).
