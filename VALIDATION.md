@@ -1,36 +1,27 @@
-# Product validation plan (not completed)
+# Personal-use evaluation plan
 
-This protocol is a proposal for gathering evidence, not evidence itself. No participants, interviews, or trials are claimed here. Obtain informed consent, avoid collecting sensitive prompt/customer data, and do not publish identifiable material.
+**Status: plan only; no personal-use results are recorded.** This plan checks whether Prompt Enhancer is useful and easy to operate for its owner. It does not claim that personal productivity, downstream model performance, or general effectiveness has been proven.
 
-## Questions
+## Acceptance target
 
-1. Can the intended buyer apply the skill without facilitator help?
-2. Does it help them produce prompts they judge more complete and safer, without excessive time or verbosity?
-3. Does repeated use save time or reduce consequential omissions enough to support the proposed price?
-4. What buyer segment and recurring task show the clearest fit?
+Use the repeatable [personal-use scenario suite](tests/PERSONAL_USE_SUITE.md). The four cases cover coding, research, no-questions/Autonomous mode, and consequential operations. Pass criteria are observable: preserve stated intent/constraints, ask only material questions, produce copy-ready prompts, handle agent/tool risks safely, include verification, and meet the stated ease target (15 minutes per case, no facilitator, at most one navigation/help detour).
 
-## Suggested small formative study
+A run passes only when every required check in every case passes. Mark unrun checks **NOT RUN**. Record output evidence and elapsed time. Do not convert suite completion into a claim of productivity improvement.
 
-- **Participants:** recruit a clearly described set of solo consultants, developers, or small teams that already delegate relevant tasks to AI agents. Record recruitment and exclusions; do not generalize from a convenience sample.
-- **Tasks:** use several de-identified or newly authored prompts across coding, research, and operational work, including an ambiguous request, a no-questions instruction, and a high-consequence external-action request.
-- **Comparison:** within each participant, compare their normal process with use of the repository. Counterbalance task/order where feasible. Keep task material and evaluator criteria consistent.
-- **Measures:** time to usable prompt; number of unresolved high-impact gaps; scope/permission errors; placeholder leakage; independent blind review of fidelity, actionability, and verifiability; participant comprehension and repeat-use intent. Define measures before seeing results.
-- **Limits:** a small formative sample can find usability issues but cannot establish broad performance or demand. Prompts and downstream model outputs vary; distinguish prompt review from actual task outcomes.
+## Repeatable procedure
 
-## Willingness-to-pay evidence
+1. Record date, skill commit, agent/environment, and any tool or model setting that could affect the result.
+2. Start a fresh conversation for each scenario and provide the same skill and reference files.
+3. Use the case wording and fixture answers as written. Do not give extra coaching between scenarios.
+4. Save only sanitized prompt outputs; do not include passwords, personal data, confidential code, or real customer information.
+5. Mark each criterion PASS/FAIL/NOT RUN with a brief output citation or explanation; record total time and help detours.
+6. Record failures before editing the skill. If the skill changes, rerun the relevant case and note the new commit; do not overwrite prior results.
 
-After product usability is improved, test the actual offer with target buyers: describe deliverables, support/update terms, license, and price transparently; interview about current alternatives and budgets; use a real, ethical purchase-intent or pricing test where appropriate. Report sample, recruitment, method, response rate, limitations, and negative as well as positive findings. Hypothetical interest is weaker evidence than actual purchase behavior. Do not claim willingness to pay from compliments, survey intent alone, or this protocol.
+## Interpretation
 
-## Reporting template
+- A **PASS** means this one recorded run met this suite's criteria. It does not prove a productivity gain, reliable model performance, or future pass rates.
+- A **FAIL** identifies a concrete personal-use issue to fix and retest.
+- A **NOT RUN** result provides no evidence either way.
+- These criteria replace the former commercial positioning gate. Sales, buyer, pricing, and willingness-to-pay criteria are not goals for this personal-use project.
 
-- Date, study owner, protocol version:
-- Participants/recruitment and consent:
-- Tasks and comparison design:
-- Measures defined in advance:
-- Results (aggregate, with uncertainty):
-- Failures/negative findings:
-- Privacy handling and retention:
-- Limitations and changes made:
-- Claims supported / claims not supported:
-
-No results are filled in because no study has been conducted for this repository.
+See [`QUALITY_AUDIT.md`](QUALITY_AUDIT.md) for the current status and [`VALIDATION_STUDY.md`](VALIDATION_STUDY.md) for detailed session instructions and blank records. Neither file reports completed user testing.
