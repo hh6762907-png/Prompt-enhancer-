@@ -137,8 +137,18 @@ def check_structure(path: Path, text: str) -> None:
     if fence_char is not None:
         ERRORS.append(f"{rel}: unclosed fenced code block")
 
+    visible_lines = without_fences(text).splitlines()
+    for index, line in enumerate(visible_lines):
+        if line.strip():
+            continue
+        previous = next((visible_lines[pos] for pos in range(index - 1, -1, -1) if visible_lines[pos].strip()), "")
+        following = next((visible_lines[pos] for pos in range(index + 1, len(visible_lines)) if visible_lines[pos].strip()), "")
+        if (previous.strip().startswith("|") and previous.strip().endswith("|")
+                and following.strip().startswith("|") and following.strip().endswith("|")):
+            ERRORS.append(f"{rel}:{index + 1}: blank line splits a Markdown table")
+
     rows: list[tuple[int, int]] = []
-    for number, line in enumerate(without_fences(text).splitlines(), start=1):
+    for number, line in enumerate(visible_lines, start=1):
         if line.strip().startswith("|") and line.strip().endswith("|"):
             rows.append((number, unescaped_pipe_count(line)))
         elif rows:
@@ -200,7 +210,15 @@ def run_self_tests() -> int:
     inside, _ = local_destination(source, "SKILL.md#first-use")
     outside, _ = local_destination(source, "../../outside.md")
     assert inside == ROOT / "SKILL.md" and outside is None
-    print("PASS: checker self-tests (escaped pipes, duplicate headings, fenced-code exclusion, root boundary).")
+
+    saved_errors = ERRORS.copy()
+    ERRORS.clear()
+    split_table = "# Table test\n\n| A | B |\n|---|---|\n\n| x | y |\n"
+    check_structure(source, split_table)
+    assert any("blank line splits a Markdown table" in error for error in ERRORS)
+    ERRORS.clear()
+    ERRORS.extend(saved_errors)
+    print("PASS: checker self-tests (escaped pipes, duplicate headings, fenced-code exclusion, root boundary, split-table detection).")
     return 0
 
 
