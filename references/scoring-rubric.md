@@ -14,6 +14,10 @@ Score the **source prompt** in seven dimensions, 0–4 each. Cite a brief phrase
 
 Ratings 1 and 3 are intermediate judgments between the listed anchors. Compute `sum(weight × rating ÷ 4)` for a total out of 100. If a dimension is genuinely not applicable, omit it and renormalize remaining weights proportionally; state the omission. Do not round in a way that suggests precision. Interpret bands only as discussion aids: 0–39 substantial redesign likely; 40–69 notable gaps; 70–84 targeted fixes; 85–100 relatively well-specified. A high total does not validate facts, safety, or downstream results.
 
+Use this score only when the user asks for a diagnosis or the numeric rubric is useful; do not add it by default to a simple rewrite. Optimize for fidelity, safety, and task-specific acceptance—not for a higher rubric total. When evaluating a proposed rewrite, cite concrete text that supports each material improvement and note any tradeoff or newly introduced assumption. Do not describe the score as measured model performance, predict that it will improve outputs, or treat a higher score as evidence that it will.
+
+If the user specifically asks whether a rewrite improves actual model responses, a rubric score alone cannot answer that. When testing is authorized and practical, compare the original and revised prompts on representative inputs using the same model and settings and the same task-specific criteria. Report the cases and limitations; a small comparison is evidence only about those conditions, not proof of general improvement. Do not run prompts against external systems unless authorized.
+
 ## Worked calculation (illustrative)
 
 Source prompt: “Fix the login bug in my app.” It has a recognizable goal, but no observed failure, desired behavior, environment, authority, or acceptance checks. Ratings below use the anchors above and are reasoned judgments, not objective measurements.

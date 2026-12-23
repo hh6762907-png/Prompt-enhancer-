@@ -19,14 +19,16 @@ Use the repeatable four-case [personal-use suite](tests/PERSONAL_USE_SUITE.md): 
 
 ## Scope and evidence status
 
-The repository contains the skill, references, templates, illustrative walkthroughs, a documentation checker, and blank personal-use evaluation materials. Examples and checklists are not live-agent benchmarks. No personal productivity result is claimed. The documentation checker assesses selected structural consistency only; it cannot verify prompt quality or downstream task success.
+The repository contains the skill, references, templates, illustrative walkthroughs, a documentation checker, blank personal-use evaluation materials, and a source-review ledger with a traceability map. The source review records its selection and dispositions; it is not a live-agent benchmark or evidence that the skill outperforms alternatives. Examples and checklists are not live-agent benchmarks. No personal productivity result is claimed. The documentation checker assesses selected structural consistency only; it cannot verify prompt quality or downstream task success.
 
 No customer, sales, pricing, or willingness-to-pay criterion is used as a success gate. See [`QUALITY_AUDIT.md`](QUALITY_AUDIT.md) for current personal-use quality status and historical artifact-review context. See [`VALIDATION.md`](VALIDATION.md) and [`VALIDATION_STUDY.md`](VALIDATION_STUDY.md) for the personal evaluation procedure and blank run materials; neither contains results.
 
 ## Map
 
 - [`SKILL.md`](SKILL.md) — authoritative portable instruction.
-- [`references/README.md`](references/README.md) — index to method/questions, techniques, safety, rubric, formats, and failure patterns.
+- [`references/README.md`](references/README.md) — index to the full reference set.
+- [`references/traceability-map.md`](references/traceability-map.md) — maps reviewed themes to skill locations and dispositions.
+- [`references/source-review.md`](references/source-review.md) — reviewed repository files, license metadata, and adoption/rejection rationale.
 - [`templates/README.md`](templates/README.md) — template index and placeholder finalization guide.
 - [`examples/README.md`](examples/README.md) — illustrative walkthroughs and example.
 - [`tests/PERSONAL_USE_SUITE.md`](tests/PERSONAL_USE_SUITE.md) — repeatable scenario cases and binary acceptance checks.
